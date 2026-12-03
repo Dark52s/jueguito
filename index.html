@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Stickman Street Brawl</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="viewport">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- HUD -->
+      <div id="hud">
+        <div class="hud-player">
+          <img id="hud-avatar" class="hud-avatar" alt="Avatar" />
+          <div class="hud-bars">
+            <div class="hud-name-row">
+              <span id="hud-name">César</span>
+              <span id="hud-hp-text">115/115</span>
+            </div>
+            <div class="bar-bg"><div id="bar-hp" class="bar-hp"></div></div>
+            <div class="bar-bg"><div id="bar-sp" class="bar-sp"></div></div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-wave">
+            ZONA
+            <strong id="hud-zone-text">1 / 4</strong>
+          </div>
+          <button id="btn-mute">🔊 SFX</button>
+        </div>
+      </div>
+
+      <!-- BARRA DE JEFE -->
+      <div id="boss-hud">
+        <div class="boss-header">
+          <span id="boss-name">JEFE</span>
+          <span id="boss-hp-text">200 / 200</span>
+        </div>
+        <div class="boss-bar-bg">
+          <div id="boss-bar-fill" class="boss-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- MENÚ DE SELECCIÓN -->
+      <div id="menu-screen" class="overlay">
+        <div class="game-title">STREET STICKMAN</div>
+        <div class="game-subtitle">Limpia la calle hasta enfrentar al Profe Francisco</div>
+        <div id="char-grid" class="char-grid"></div>
+        <button id="btn-start" class="btn-primary">PELEAR</button>
+      </div>
+
+      <!-- GAME OVER / VICTORIA -->
+      <div id="end-screen" class="overlay hidden">
+        <div id="end-title" class="game-title">¡KO!</div>
+        <div id="end-subtitle" class="game-subtitle">Te tumbaron en la calle</div>
+        <button id="btn-retry" class="btn-primary">REINTENTAR</button>
+        <button id="btn-menu" class="btn-secondary">Cambiar personaje</button>
+      </div>
+    </div>
+
+    <!-- CONTROLES VERTICALES -->
+    <div id="controls">
+      <div id="dpad">
+        <div class="dpad-cross-h"></div>
+        <div class="dpad-cross-v"></div>
+        <div id="dpad-knob"></div>
+      </div>
+
+      <div class="action-cluster">
+        <div id="btn-s-wrap">
+          <svg class="sp-ring" viewBox="0 0 62 62">
+            <circle cx="31" cy="31" r="28" fill="none" stroke="#252a38" stroke-width="4" />
+            <circle id="sp-ring-progress" cx="31" cy="31" r="28" fill="none" stroke="#f59e0b"
+              stroke-width="4" stroke-linecap="round"
+              stroke-dasharray="175.9" stroke-dashoffset="175.9" />
+          </svg>
+          <button id="btn-s" class="ctrl-btn">S<span>ESP</span></button>
+        </div>
+
+        <button id="btn-b" class="ctrl-btn">B<span>SALTO</span></button>
+        <button id="btn-a" class="ctrl-btn">A<span>GOLPE</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
